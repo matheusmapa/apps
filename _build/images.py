@@ -26,6 +26,7 @@ APPS = {
     "lacre": "lacre",
     "folga": "folga",
     "chamada": "chamada",
+    "kritikos": "kritic",
 }
 
 
@@ -130,7 +131,7 @@ def company_images():
     d.text((pad + 124, pad + 22), "Mapa’s", font=font(48, 800), fill=INK)
     d.text((pad, H - pad - 30), "Sem cadastro. Sem anúncios. Tudo no seu celular.", font=font(30, 500, BODY_FONT), fill=MUTED)
     # ícones dos apps no canto
-    x = W - pad - 5 * 72 - 4 * 14
+    x = W - pad - len(APPS) * 72 - (len(APPS) - 1) * 14
     for slug in APPS:
         ic = Image.open(ROOT / slug / "img/icon-192.png").resize((72, 72), Image.LANCZOS)
         og.paste(ic, (x, pad + 12), ic)

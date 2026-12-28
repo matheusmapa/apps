@@ -305,7 +305,7 @@ function appPage(app) {
         <hr class="rule">
         <p class="pitch">${esc(app.pitch)}</p>
         <div class="cta-row">${cta}</div>
-        <ul class="facts"><li>Android</li><li>Sem cadastro</li><li>Sem anúncios</li><li>${esc(app.priceShort)}</li></ul>
+        <ul class="facts">${(app.facts ?? ["Android", "Sem cadastro", "Sem anúncios", app.priceShort]).map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
       </div>
     </section>
   </div>
@@ -361,7 +361,7 @@ function legalPage(app, kind) {
       out,
       title: `${title} · ${app.name}`,
       description: isPrivacy
-        ? `Como o ${app.name} trata seus dados: tudo fica no seu celular, sem cadastro e sem anúncios.`
+        ? app.legalDescription ?? `Como o ${app.name} trata seus dados: tudo fica no seu celular, sem cadastro e sem anúncios.`
         : `Termos de uso do app ${app.name}, da ${COMPANY.name}.`,
       ogImage: `${app.slug}/img/icon-512.png`,
     }) +
@@ -378,6 +378,61 @@ ${body}
   </article>
 </main>` +
       footer(out)
+  );
+}
+
+// ---------- Convite do Kritikos ----------
+// O app compartilha .../kritikos/entrar/?c=ABC123. No Android, um botão só: abre o grupo no app ou, se
+// ele não estiver instalado, vai pra Play com o código junto (o app lê o código depois de instalar).
+function kritikosInvite(app) {
+  const out = "kritikos/entrar/index.html";
+  const pkg = new URL(app.playUrl).searchParams.get("id");
+  write(
+    out,
+    head({
+      out,
+      title: `Convite pra um grupo no ${app.name}`,
+      description: "Toque pra entrar no grupo e ver as notas da galera.",
+      ogImage: "kritikos/img/og.png",
+      noindex: true,
+    }) +
+      header(out, "apps") +
+      `
+<main id="conteudo" style="--accent:${app.accent}">
+  <div class="wrap narrow">
+    <section class="app-hero"><div>
+      <img class="icon" src="../img/icon-192.webp" width="96" height="96" alt="">
+      <h1 style="margin-top:22px">Você foi convidado pra um grupo</h1>
+      <p class="pitch">No ${esc(app.name)}, a galera dá nota pra qualquer coisa. Entre pra ver as avaliações do grupo.</p>
+      <p id="convite" hidden>Código do grupo: <strong id="codigo" style="font-size:1.6em;letter-spacing:.12em"></strong></p>
+      <div class="cta-row"><a class="btn btn-solid" id="entrar" href="${esc(app.playUrl)}">Entrar no grupo</a></div>
+      <p id="dica" style="margin-top:18px"></p>
+    </div></section>
+  </div>
+</main>
+<script>
+(function () {
+  var code = (new URLSearchParams(location.search).get("c") || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+  var store = ${JSON.stringify(app.playUrl)};
+  var button = document.getElementById("entrar"), tip = document.getElementById("dica");
+  if (code.length !== 6) { button.textContent = "Conhecer o app"; button.href = "../"; tip.textContent = "Esse convite está incompleto. Peça o link de novo."; return; }
+  document.getElementById("codigo").textContent = code.slice(0, 3) + " " + code.slice(3);
+  document.getElementById("convite").hidden = false;
+  if (/android/i.test(navigator.userAgent)) {
+    var play = store + "&referrer=" + encodeURIComponent("join=" + code);
+    button.href = "intent://join/" + code + "#Intent;scheme=kritikos;package=${pkg};S.browser_fallback_url=" + encodeURIComponent(play) + ";end";
+    tip.textContent = "Se você ainda não tem o app, o botão leva pra Google Play.";
+  } else if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
+    button.href = "kritikos://join/" + code;
+    tip.textContent = "Precisa ter o app instalado. Se o botão não abrir, entre no app e use o código em Grupos, Entrar com código.";
+  } else {
+    button.hidden = true;
+    tip.textContent = "Abra este link no celular, ou use o código no app em Grupos, Entrar com código.";
+  }
+})();
+</script>` +
+      footer(out),
+    { sitemap: false }
   );
 }
 
@@ -564,6 +619,7 @@ for (const app of APPS) {
   legalPage(app, "privacy");
   legalPage(app, "terms");
 }
+kritikosInvite(APPS.find((a) => a.slug === "kritikos"));
 sobre();
 contato();
 privacidade();

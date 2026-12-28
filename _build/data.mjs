@@ -18,11 +18,11 @@ export const COMPANY = {
 };
 
 export const PRINCIPLES = [
-  { title: "Sem cadastro.", text: "Abre e usa. Não tem conta, senha nem e-mail de confirmação." },
+  { title: "Sem cadastro.", text: "Abre e usa. Só o Kritikos pede conta, porque ele é feito pra usar com os amigos." },
   { title: "Sem anúncios.", text: "Nenhum banner, nenhum vídeo pra assistir antes de continuar." },
   {
     title: "Seus dados ficam com você.",
-    text: "Tudo é salvo no seu celular. A gente não tem servidor guardando nada seu.",
+    text: "Nos apps de uso pessoal, tudo é salvo no seu celular. No Kritikos, que é em grupo, só vê quem você escolher.",
   },
   {
     title: "Paga uma vez, se quiser.",
@@ -205,5 +205,31 @@ export const APPS = [
       "Folgas em comum com outras pessoas",
     ],
     updated: { privacy: "5 de outubro de 2026", terms: "5 de outubro de 2026" },
+  },
+  {
+    slug: "kritikos",
+    name: "Kritikos",
+    fullName: "Kritikos: notas entre amigos",
+    category: "Social",
+    schemaCategory: "SocialNetworkingApplication",
+    accent: "#FF4A1C",
+    status: "soon",
+    playUrl: "https://play.google.com/store/apps/details?id=app.kritikos.notas",
+    pitch: "Dá uma nota pra qualquer coisa e mostra só pro seu grupo.",
+    priceShort: "Grátis",
+    facts: ["Android", "Entra com Google", "Sem anúncios", "Grátis"],
+    price: "Grátis.",
+    privacy:
+      "Cada avaliação aparece só pra você, pros grupos que você escolher e pra quem você marcar. Dá pra excluir a conta e tudo que está nela a qualquer momento, pelo app.",
+    legalDescription: "Quais dados o Kritikos guarda, quem vê e como excluir sua conta.",
+    highlights: [
+      ["Avalie qualquer coisa", "Prato, filme, show, rolê. De meia a 5 estrelas, com foto, lugar e comentário se quiser."],
+      ["Grupos fechados", "Mande o convite e pronto. Só quem está no grupo vê."],
+      ["Com quem?", "Marque os amigos que estavam com você."],
+      ["Cartão pro Instagram", "A avaliação vira story ou post, com a legenda pronta pra colar."],
+    ],
+    shots: [],
+    featureAlt: "Kritikos: dá uma nota pra qualquer coisa.",
+    updated: { privacy: "28 de dezembro de 2026", terms: "28 de dezembro de 2026" },
   },
 ];
