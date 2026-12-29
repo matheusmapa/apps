@@ -213,7 +213,7 @@ export const APPS = [
     category: "Social",
     schemaCategory: "SocialNetworkingApplication",
     accent: "#FF4A1C",
-    status: "soon",
+    status: "live",
     playUrl: "https://play.google.com/store/apps/details?id=app.kritikos.notas",
     pitch: "Dá uma nota pra qualquer coisa e mostra só pro seu grupo.",
     priceShort: "Grátis",
