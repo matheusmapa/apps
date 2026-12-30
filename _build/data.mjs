@@ -215,9 +215,10 @@ export const APPS = [
     accent: "#FF4A1C",
     status: "live",
     playUrl: "https://play.google.com/store/apps/details?id=app.kritikos.notas",
+    appStoreUrl: "https://apps.apple.com/br/app/id6842695280",
     pitch: "Dá uma nota pra qualquer coisa e mostra só pro seu grupo.",
     priceShort: "Grátis",
-    facts: ["Android", "Entra com Google", "Sem anúncios", "Grátis"],
+    facts: ["Android e iPhone", "Entra com Google ou Apple", "Sem anúncios", "Grátis"],
     price: "Grátis.",
     privacy:
       "Cada avaliação aparece só pra você, pros grupos que você escolher e pra quem você marcar. Dá pra excluir a conta e tudo que está nela a qualquer momento, pelo app.",

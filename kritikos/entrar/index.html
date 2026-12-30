@@ -42,7 +42,7 @@
       <h1 style="margin-top:22px">Você foi convidado pra um grupo</h1>
       <p class="pitch">No Kritikos, a galera dá nota pra qualquer coisa. Entre pra ver as avaliações do grupo.</p>
       <p id="convite" hidden>Código do grupo: <strong id="codigo" style="font-size:1.6em;letter-spacing:.12em"></strong></p>
-      <div class="cta-row"><a class="btn btn-solid" id="entrar" href="https://play.google.com/store/apps/details?id=app.kritikos.notas">Entrar no grupo</a></div>
+      <div class="cta-row"><a class="btn btn-solid" id="entrar" href="https://play.google.com/store/apps/details?id=app.kritikos.notas">Entrar no grupo</a><a class="btn" id="baixar" href="https://apps.apple.com/br/app/id6842695280" hidden>Baixar na App Store</a></div>
       <p id="dica" style="margin-top:18px"></p>
     </div></section>
   </div>
@@ -61,7 +61,8 @@
     tip.textContent = "Se você ainda não tem o app, o botão leva pra Google Play.";
   } else if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
     button.href = "kritikos://join/" + code;
-    tip.textContent = "Precisa ter o app instalado. Se o botão não abrir, entre no app e use o código em Grupos, Entrar com código.";
+    document.getElementById("baixar").hidden = false;
+    tip.textContent = "Ainda não tem o app? Baixe na App Store e depois volte aqui pra entrar no grupo, ou use o código no app em Grupos, Entrar com código.";
   } else {
     button.hidden = true;
     tip.textContent = "Abra este link no celular, ou use o código no app em Grupos, Entrar com código.";

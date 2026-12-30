@@ -112,7 +112,7 @@ function footer(out) {
 }
 
 function statusLine(app) {
-  if (app.status === "live") return `<span class="status status-live">Na Google Play</span>`;
+  if (app.status === "live") return `<span class="status status-live">Na Google Play${app.appStoreUrl ? " e na App Store" : ""}</span>`;
   if (app.status === "testing") return `<span class="status">Em teste, chega em breve</span>`;
   return `<span class="status">Em breve</span>`;
 }
@@ -244,7 +244,7 @@ function appPage(app) {
 
   let cta;
   if (app.status === "live") {
-    cta = playBadge(app, r);
+    cta = playBadge(app, r) + (app.appStoreUrl ? `<a class="btn" href="${app.appStoreUrl}">Baixar na App Store</a>` : "");
   } else {
     const when = app.status === "testing" ? app.soonText : "O app está nos últimos ajustes antes de ir pra loja.";
     cta = `<p class="soon"><strong>Em breve na Google Play</strong>${esc(when)}</p>`;
@@ -274,7 +274,7 @@ function appPage(app) {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: app.fullName,
-    operatingSystem: "Android",
+    operatingSystem: app.appStoreUrl ? "Android, iOS" : "Android",
     applicationCategory: app.schemaCategory,
     description: app.pitch,
     image: SITE_URL + `/${app.slug}/img/icon-512.png`,
@@ -405,7 +405,7 @@ function kritikosInvite(app) {
       <h1 style="margin-top:22px">Você foi convidado pra um grupo</h1>
       <p class="pitch">No ${esc(app.name)}, a galera dá nota pra qualquer coisa. Entre pra ver as avaliações do grupo.</p>
       <p id="convite" hidden>Código do grupo: <strong id="codigo" style="font-size:1.6em;letter-spacing:.12em"></strong></p>
-      <div class="cta-row"><a class="btn btn-solid" id="entrar" href="${esc(app.playUrl)}">Entrar no grupo</a></div>
+      <div class="cta-row"><a class="btn btn-solid" id="entrar" href="${esc(app.playUrl)}">Entrar no grupo</a><a class="btn" id="baixar" href="${esc(app.appStoreUrl)}" hidden>Baixar na App Store</a></div>
       <p id="dica" style="margin-top:18px"></p>
     </div></section>
   </div>
@@ -424,7 +424,8 @@ function kritikosInvite(app) {
     tip.textContent = "Se você ainda não tem o app, o botão leva pra Google Play.";
   } else if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
     button.href = "kritikos://join/" + code;
-    tip.textContent = "Precisa ter o app instalado. Se o botão não abrir, entre no app e use o código em Grupos, Entrar com código.";
+    document.getElementById("baixar").hidden = false;
+    tip.textContent = "Ainda não tem o app? Baixe na App Store e depois volte aqui pra entrar no grupo, ou use o código no app em Grupos, Entrar com código.";
   } else {
     button.hidden = true;
     tip.textContent = "Abra este link no celular, ou use o código no app em Grupos, Entrar com código.";

@@ -152,6 +152,7 @@ main { display: block; }
   background: transparent; color: var(--ink); cursor: pointer;
 }
 .btn:hover { background: var(--ink); color: var(--paper); }
+.btn[hidden] { display: none; }
 .btn-solid { background: var(--ink); color: var(--paper); }
 .btn-solid:hover { background: transparent; color: var(--ink); }
 
